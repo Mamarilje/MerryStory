@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #1c1c1c;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+@keyframes growUp {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hide mobile sidebar toggles when any modal is open */
+.modal-open #sidebar-toggle,
+.modal-open #sidebar-toggle-coordinator {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+/* Slightly dim toggle if still visible due to stacking context issues */
+.modal-open button[id^="sidebar-toggle"] {
+  opacity: 0 !important;
+}
+
